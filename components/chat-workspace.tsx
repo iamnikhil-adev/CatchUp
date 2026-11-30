@@ -12,7 +12,7 @@ export function ChatWorkspace({ data }: { data: HomePageData }) {
       <main className="mx-auto flex min-h-screen max-w-7xl items-center justify-center px-6 py-12">
         <div className="rounded-[32px] border border-pine/10 bg-white/80 p-10 text-center shadow-soft backdrop-blur">
           <h1 className="font-[var(--font-heading)] text-4xl font-bold text-pine">
-            Privacy-First AI Group Chat Summarizer
+            CatchUp: AI Group Chat Summarizer
           </h1>
           <p className="mt-4 text-pine/70">
             No eligible high-activity groups or communities are available in the current dataset.
@@ -31,7 +31,7 @@ export function ChatWorkspace({ data }: { data: HomePageData }) {
               Portfolio Prototype
             </p>
             <h1 className="mt-3 font-[var(--font-heading)] text-4xl font-bold tracking-tight text-pine sm:text-5xl">
-              Privacy-First AI Group Chat Summarizer
+              CatchUp: AI Group Chat Summarizer
             </h1>
             <p className="mt-4 text-lg leading-8 text-pine/72">
               A product prototype designed for unread overload in large groups and communities.

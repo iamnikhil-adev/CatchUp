@@ -15,7 +15,7 @@ const headingFont = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Privacy-First AI Group Chat Summarizer",
+  title: "CatchUp: AI Group Chat Summarizer",
   description:
     "A portfolio prototype for summarizing unread group and community chats with privacy-first UX."
 };

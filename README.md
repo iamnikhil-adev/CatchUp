@@ -1,4 +1,4 @@
-# Privacy-First AI Group Chat Summarizer
+# CatchUp: AI Group Chat Summarizer
 
 A portfolio-quality full-stack prototype inspired by WhatsApp group chat overload. The product focuses on one job: help someone catch up on unread messages in large groups, high-activity groups, and communities without pretending that private 1-to-1 chats belong in the same flow.
 
@@ -86,8 +86,8 @@ Additional fields support demo metrics such as chat opt-out state, latency, simu
 
 ## 1. Clone the repository
 
-git clone ...
-cd privacy-first-chat-summarizer
+git clone https://github.com/iamnikhil-adev/catchup.git
+cd catchup
 
 ## 2. Install dependencies
 

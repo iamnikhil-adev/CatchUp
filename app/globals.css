@@ -2,33 +2,42 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Obsidian Garden: warm black, deep emerald + bone as primaries, vermilion as the odd one out. */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
+  --bg: 14 13 11; --bg2: 24 22 19; --surface: 29 27 23;
+  --ink: 238 231 214; --p1: 38 128 96; --p2: 216 200 160; --odd: 255 91 54;
+  --onp1: 244 240 228; --shadow: 0 0 0;
+  --font-display: var(--f-bodoni); --font-body: var(--f-jakarta);
 }
 
+html { background: rgb(var(--bg)); }
 body {
-  @apply min-h-screen bg-sand text-ink antialiased;
-  background-image:
-    radial-gradient(circle at top left, rgba(37, 211, 102, 0.18), transparent 30%),
-    radial-gradient(circle at top right, rgba(242, 123, 106, 0.14), transparent 28%),
-    linear-gradient(180deg, #fbfaf5 0%, #f2eee2 100%);
+  @apply min-h-screen bg-bg font-body text-ink antialiased;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+
+* { scrollbar-width: thin; scrollbar-color: rgb(var(--ink) / 0.3) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgb(var(--ink) / 0.25); border-radius: 999px; }
+::selection { background: rgb(var(--odd) / 0.85); color: rgb(var(--bg)); }
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+/* Skeleton shimmer for loading states */
+.skeleton { position: relative; overflow: hidden; background: rgb(var(--ink) / 0.07); border-radius: 16px; }
+.skeleton::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(var(--ink) / 0.1), transparent);
+  animation: shimmer 1.4s infinite;
 }
 
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(18, 53, 36, 0.35) transparent;
-}
+/* Typing dots used while the summary is generating */
+.dots span { display: inline-block; width: 6px; height: 6px; margin: 0 2px; border-radius: 999px; background: currentColor; animation: dot 1s infinite ease-in-out; }
+.dots span:nth-child(2) { animation-delay: .15s; } .dots span:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 0%,80%,100% { opacity: .25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-4px); } }
 
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(18, 53, 36, 0.25);
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .001ms !important; transition-duration: .001ms !important; } }

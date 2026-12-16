@@ -1,33 +1,24 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans, Space_Grotesk } from "next/font/google";
+import { Bodoni_Moda, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { AppChrome } from "@/components/chrome/app-chrome";
 
-const bodyFont = IBM_Plex_Sans({
-  subsets: ["latin"],
-  variable: "--font-body",
-  weight: ["400", "500", "600", "700"]
-});
-
-const headingFont = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-heading",
-  weight: ["500", "700"]
-});
+const bodoni = Bodoni_Moda({ subsets: ["latin"], variable: "--f-bodoni", display: "swap" });
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--f-jakarta", display: "swap" });
 
 export const metadata: Metadata = {
   title: "CatchUp: AI Group Chat Summarizer",
   description:
-    "A portfolio prototype for summarizing unread group and community chats with privacy-first UX."
+    "Catch up on unread group chats in seconds: decisions, updates and action items, only when you ask."
 };
 
-export default function RootLayout({
-  children
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const fonts = [bodoni, jakarta].map((f) => f.variable).join(" ");
   return (
-    <html lang="en" className={`${bodyFont.variable} ${headingFont.variable}`}>
-      <body className="font-[var(--font-body)]">{children}</body>
+    <html lang="en" className={fonts} suppressHydrationWarning>
+      <body>
+        <AppChrome>{children}</AppChrome>
+      </body>
     </html>
   );
 }

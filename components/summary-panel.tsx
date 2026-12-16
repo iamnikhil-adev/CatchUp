@@ -44,8 +44,8 @@ function FeedbackButtons({ summaryId }: { summaryId: string }) {
         className={cn(
           "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition",
           selected === "UP"
-            ? "border-whatsapp bg-whatsapp text-white"
-            : "border-pine/15 bg-white text-pine hover:border-whatsapp"
+            ? "border-p2 bg-p2 text-bg"
+            : "border-line bg-surface text-ink hover:border-p2"
         )}
       >
         <ThumbsUp className="size-4" />
@@ -74,8 +74,8 @@ function FeedbackButtons({ summaryId }: { summaryId: string }) {
         className={cn(
           "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition",
           selected === "DOWN"
-            ? "border-coral bg-coral text-white"
-            : "border-pine/15 bg-white text-pine hover:border-coral"
+            ? "border-odd bg-odd text-onp1"
+            : "border-line bg-surface text-ink hover:border-odd"
         )}
       >
         <ThumbsDown className="size-4" />
@@ -158,32 +158,32 @@ export function SummaryPanel({ chat }: { chat: AppChat }) {
   }, [messageCount, rangeMode, windowMode]);
 
   return (
-    <section className="rounded-[28px] border border-pine/10 bg-white/80 p-5 shadow-soft backdrop-blur">
+    <section className="rounded-[28px] border border-line bg-surface/80 p-5 shadow-soft backdrop-blur">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-pine/55">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-ink/50">
             Summarize unread
           </p>
-          <h2 className="mt-2 font-[var(--font-heading)] text-2xl font-bold text-pine">
+          <h2 className="mt-2 font-display text-2xl font-bold text-ink">
             Manual, scoped, and transparent
           </h2>
-          <p className="mt-2 text-sm leading-6 text-pine/68">
+          <p className="mt-2 text-sm leading-6 text-ink/70">
             This prototype summarizes only user-selected unread slices instead of running silently in
             the background.
           </p>
         </div>
 
-        <span className="rounded-full bg-mist px-3 py-1 text-xs font-semibold text-pine">
+        <span className="rounded-full bg-bg2 px-3 py-1 text-xs font-semibold text-ink">
           No background processing
         </span>
       </div>
 
-      <div className="mt-5 rounded-[24px] border border-pine/10 bg-sand/60 p-4">
-        <div className="rounded-2xl border border-pine/10 bg-white px-4 py-3">
+      <div className="mt-5 rounded-[24px] border border-line bg-bg2/60 p-4">
+        <div className="rounded-2xl border border-line bg-surface px-4 py-3">
           <div className="flex items-start gap-3">
-            <Sparkles className="mt-0.5 size-4 text-pine/70" />
-            <div className="text-sm text-pine/72">
-              <p className="font-medium text-pine">Why this chat qualifies</p>
+            <Sparkles className="mt-0.5 size-4 text-ink/70" />
+            <div className="text-sm text-ink/70">
+              <p className="font-medium text-ink">Why this chat qualifies</p>
               <p className="mt-1">
                 High activity, {chat.unreadCount} unread messages, and group-level context make this
                 a strong summarization candidate.
@@ -199,7 +199,7 @@ export function SummaryPanel({ chat }: { chat: AppChat }) {
               onClick={() => setRangeMode("messages")}
               className={cn(
                 "rounded-full px-3 py-2 text-sm font-medium transition",
-                rangeMode === "messages" ? "bg-pine text-white" : "bg-white text-pine"
+                rangeMode === "messages" ? "bg-p1 text-onp1" : "bg-surface text-ink"
               )}
             >
               Last X messages
@@ -210,7 +210,7 @@ export function SummaryPanel({ chat }: { chat: AppChat }) {
               onClick={() => setRangeMode("window")}
               className={cn(
                 "rounded-full px-3 py-2 text-sm font-medium transition",
-                rangeMode === "window" ? "bg-pine text-white" : "bg-white text-pine"
+                rangeMode === "window" ? "bg-p1 text-onp1" : "bg-surface text-ink"
               )}
             >
               Time window
@@ -218,12 +218,12 @@ export function SummaryPanel({ chat }: { chat: AppChat }) {
           </div>
 
           {rangeMode === "messages" ? (
-            <label className="text-sm text-pine/70">
+            <label className="text-sm text-ink/70">
               Summarize the last unread slice
               <select
                 value={messageCount}
                 onChange={(event) => setMessageCount(event.target.value)}
-                className="mt-2 block w-full rounded-2xl border border-pine/15 bg-white px-4 py-3 text-pine outline-none"
+                className="mt-2 block w-full rounded-2xl border border-line bg-surface px-4 py-3 text-ink outline-none"
               >
                 <option value="8">Last 8 unread messages</option>
                 <option value="12">Last 12 unread messages</option>
@@ -231,12 +231,12 @@ export function SummaryPanel({ chat }: { chat: AppChat }) {
               </select>
             </label>
           ) : (
-            <label className="text-sm text-pine/70">
+            <label className="text-sm text-ink/70">
               Choose an unread time range
               <select
                 value={windowMode}
                 onChange={(event) => setWindowMode(event.target.value as WindowMode)}
-                className="mt-2 block w-full rounded-2xl border border-pine/15 bg-white px-4 py-3 text-pine outline-none"
+                className="mt-2 block w-full rounded-2xl border border-line bg-surface px-4 py-3 text-ink outline-none"
               >
                 <option value="1h">Last 1 hour</option>
                 <option value="3h">Last 3 hours</option>
@@ -245,12 +245,12 @@ export function SummaryPanel({ chat }: { chat: AppChat }) {
             </label>
           )}
 
-          <label className="flex items-center justify-between rounded-2xl border border-pine/10 bg-white px-4 py-3">
+          <label className="flex items-center justify-between rounded-2xl border border-line bg-surface px-4 py-3">
             <div className="flex items-start gap-3">
-              <ShieldCheck className="mt-0.5 size-4 text-pine/70" />
+              <ShieldCheck className="mt-0.5 size-4 text-ink/70" />
               <div>
-                <div className="font-medium text-pine">On-device mode (simulated)</div>
-                <div className="text-xs text-pine/60">
+                <div className="font-medium text-ink">On-device mode (simulated)</div>
+                <div className="text-xs text-ink/60">
                   Product-direction signal only. This prototype does not perform true local inference.
                 </div>
               </div>
@@ -261,20 +261,20 @@ export function SummaryPanel({ chat }: { chat: AppChat }) {
               onClick={() => setSimulatedOnDevice((current) => !current)}
               className={cn(
                 "relative inline-flex h-7 w-12 items-center rounded-full transition",
-                simulatedOnDevice ? "bg-whatsapp" : "bg-pine/20"
+                simulatedOnDevice ? "bg-p2" : "bg-ink/20"
               )}
             >
               <span
                 className={cn(
-                  "inline-block size-5 rounded-full bg-white transition",
+                  "inline-block size-5 rounded-full bg-surface transition",
                   simulatedOnDevice ? "translate-x-6" : "translate-x-1"
                 )}
               />
             </button>
           </label>
 
-          <div className="rounded-2xl border border-pine/10 bg-white px-4 py-3 text-sm text-pine/70">
-            <span className="font-medium text-pine">Current scope:</span> {scopeLabel}
+          <div className="rounded-2xl border border-line bg-surface px-4 py-3 text-sm text-ink/70">
+            <span className="font-medium text-ink">Current scope:</span> {scopeLabel}
           </div>
 
           <button
@@ -282,8 +282,8 @@ export function SummaryPanel({ chat }: { chat: AppChat }) {
             disabled={isPending || disabled}
             onClick={summarize}
             className={cn(
-              "inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 font-semibold text-white transition",
-              isPending || disabled ? "bg-pine/40" : "bg-pine hover:-translate-y-0.5"
+              "inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 font-semibold text-onp1 transition",
+              isPending || disabled ? "bg-ink/40" : "bg-p1 hover:-translate-y-0.5"
             )}
           >
             {isPending ? (
@@ -297,54 +297,65 @@ export function SummaryPanel({ chat }: { chat: AppChat }) {
       </div>
 
       {chat.summaryOptOut ? (
-        <div className="mt-4 rounded-2xl border border-coral/20 bg-coral/10 p-4 text-sm text-coral">
+        <div className="mt-4 rounded-2xl border border-odd/20 bg-odd/10 p-4 text-sm text-odd">
           Summaries are paused for this chat, which keeps it included in opt-out metrics on the dashboard.
         </div>
       ) : null}
 
       {!chat.summaryOptOut && chat.unreadCount === 0 ? (
-        <div className="mt-4 rounded-2xl border border-pine/10 bg-mist p-4 text-sm text-pine/75">
+        <div className="mt-4 rounded-2xl border border-line bg-bg2 p-4 text-sm text-ink/75">
           No unread messages are available to summarize right now.
         </div>
       ) : null}
 
       {error ? (
-        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-coral/30 bg-coral/10 p-4 text-sm text-coral">
+        <div className="mt-4 flex items-start gap-3 rounded-2xl border border-odd/30 bg-odd/10 p-4 text-sm text-odd">
           <TriangleAlert className="mt-0.5 size-4 shrink-0" />
           <span>{error}</span>
         </div>
       ) : null}
 
-      <div className="mt-5 rounded-[24px] border border-pine/10 bg-white p-5">
-        {summary ? (
+      <div className="mt-5 rounded-[24px] border border-line bg-surface p-5">
+        {isPending ? (
+          <div aria-busy className="space-y-4">
+            <div className="flex items-center gap-2 text-sm font-medium text-odd">
+              <span className="dots"><span /><span /><span /></span> Reading your unread messages
+            </div>
+            <div className="skeleton h-5 w-2/3" />
+            <div className="skeleton h-4 w-full" />
+            <div className="skeleton h-4 w-5/6" />
+            <div className="skeleton h-24 w-full" />
+            <div className="skeleton h-24 w-full" />
+          </div>
+        ) : summary ? (
           <div>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-pine/55">
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-ink/50">
                   Latest summary
                 </p>
-                <h3 className="mt-1 text-lg font-semibold text-pine">{summary.coverageLabel}</h3>
+                <h3 className="mt-1 text-lg font-semibold text-ink">{summary.coverageLabel}</h3>
               </div>
 
               <div className="flex flex-wrap gap-2 text-xs">
-                <span className="rounded-full bg-mist px-3 py-1 text-pine">
+                <span className="rounded-full bg-bg2 px-3 py-1 text-ink">
                   {summary.sourceMessageCount} messages summarized
                 </span>
-                <span className="rounded-full bg-mist px-3 py-1 text-pine">
+                <span className="rounded-full bg-bg2 px-3 py-1 text-ink">
                   {summary.estimatedTimeSavedMin} min saved
                 </span>
-                <span className="rounded-full bg-mist px-3 py-1 text-pine">
+                <span className="rounded-full bg-bg2 px-3 py-1 text-ink">
                   {summary.latencyMs} ms
                 </span>
                 {provider ? (
-                  <span className="rounded-full bg-sand px-3 py-1 text-pine/75">
+                  <span className="rounded-full bg-bg2 px-3 py-1 text-ink/75">
                     {provider === "openai" ? "OpenAI API" : "Demo fallback"}
                   </span>
                 ) : null}
               </div>
             </div>
 
-            <p className="mt-4 text-sm leading-6 text-pine/80">{summary.summaryText}</p>
+            <p className="mt-4 text-sm leading-6 text-ink/80">{summary.summaryText}</p>
 
             <div className="mt-5 grid gap-4">
               <SummarySection
@@ -363,21 +374,21 @@ export function SummaryPanel({ chat }: { chat: AppChat }) {
                 emptyLabel="No action items assigned."
               />
 
-              <div className="rounded-2xl border border-pine/10 bg-sand/50 p-4">
-                <h4 className="font-semibold text-pine">Who said what, only when important</h4>
+              <div className="rounded-2xl border border-line bg-bg2/50 p-4">
+                <h4 className="font-semibold text-ink">Who said what, only when important</h4>
                 <div className="mt-3 space-y-2">
                   {summary.importantContributors.length > 0 ? (
                     summary.importantContributors.map((contributor) => (
                       <div
                         key={`${summary.id}-${contributor.name}`}
-                        className="rounded-2xl bg-white px-3 py-2 text-sm text-pine/75"
+                        className="rounded-2xl bg-surface px-3 py-2 text-sm text-ink/75"
                       >
-                        <span className="font-semibold text-pine">{contributor.name}:</span>{" "}
+                        <span className="font-semibold text-ink">{contributor.name}:</span>{" "}
                         {contributor.contribution}
                       </div>
                     ))
                   ) : (
-                    <p className="text-sm text-pine/60">
+                    <p className="text-sm text-ink/60">
                       No sender attribution was necessary in this summary.
                     </p>
                   )}
@@ -385,22 +396,22 @@ export function SummaryPanel({ chat }: { chat: AppChat }) {
               </div>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-pine/10 pt-4">
-              <p className="text-sm text-pine/60">Was this summary useful?</p>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+              <p className="text-sm text-ink/60">Was this summary useful?</p>
               <FeedbackButtons summaryId={summary.id} />
             </div>
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-pine/15 bg-sand/40 p-5 text-sm text-pine/65">
+          <div className="rounded-2xl border border-dashed border-line bg-bg2/40 p-5 text-sm text-ink/70">
             Choose a range and trigger a summary. Nothing runs automatically in the background.
           </div>
         )}
       </div>
 
-      <div className="mt-5 rounded-[24px] border border-pine/10 bg-white p-5">
+      <div className="mt-5 rounded-[24px] border border-line bg-surface p-5">
         <div className="flex items-center justify-between gap-3">
-          <h3 className="text-lg font-semibold text-pine">Recent runs</h3>
-          <span className="text-xs uppercase tracking-[0.18em] text-pine/50">
+          <h3 className="text-lg font-semibold text-ink">Recent runs</h3>
+          <span className="text-xs uppercase tracking-[0.18em] text-ink/50">
             Prototype history
           </span>
         </div>
@@ -408,16 +419,16 @@ export function SummaryPanel({ chat }: { chat: AppChat }) {
         <div className="mt-4 space-y-3">
           {recentSummaries.length > 0 ? (
             recentSummaries.slice(0, 3).map((item) => (
-              <div key={item.id} className="rounded-2xl border border-pine/10 bg-sand/40 p-4">
+              <div key={item.id} className="rounded-2xl border border-line bg-bg2/40 p-4">
                 <div className="flex items-center justify-between gap-3">
-                  <div className="font-medium text-pine">{item.coverageLabel}</div>
-                  <div className="text-xs text-pine/55">{item.latencyMs} ms</div>
+                  <div className="font-medium text-ink">{item.coverageLabel}</div>
+                  <div className="text-xs text-ink/50">{item.latencyMs} ms</div>
                 </div>
-                <p className="mt-2 text-sm leading-6 text-pine/70">{item.summaryText}</p>
+                <p className="mt-2 text-sm leading-6 text-ink/70">{item.summaryText}</p>
               </div>
             ))
           ) : (
-            <div className="text-sm text-pine/60">No prior summaries for this chat yet.</div>
+            <div className="text-sm text-ink/60">No prior summaries for this chat yet.</div>
           )}
         </div>
       </div>
@@ -435,20 +446,20 @@ function SummarySection({
   emptyLabel: string;
 }) {
   return (
-    <div className="rounded-2xl border border-pine/10 bg-sand/50 p-4">
-      <h4 className="font-semibold text-pine">{title}</h4>
+    <div className="rounded-2xl border border-line bg-bg2/50 p-4">
+      <h4 className="font-semibold text-ink">{title}</h4>
       <div className="mt-3 space-y-2">
         {items.length > 0 ? (
           items.map((item) => (
             <div
               key={`${title}-${item}`}
-              className="rounded-2xl bg-white px-3 py-2 text-sm text-pine/75"
+              className="rounded-2xl bg-surface px-3 py-2 text-sm text-ink/75"
             >
               {item}
             </div>
           ))
         ) : (
-          <p className="text-sm text-pine/60">{emptyLabel}</p>
+          <p className="text-sm text-ink/60">{emptyLabel}</p>
         )}
       </div>
     </div>

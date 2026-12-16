@@ -44,7 +44,7 @@ function FeedbackButtons({ summaryId }: { summaryId: string }) {
         className={cn(
           "inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition",
           selected === "UP"
-            ? "border-p2 bg-p2 text-onp1"
+            ? "border-p2 bg-p2 text-bg"
             : "border-line bg-surface text-ink hover:border-p2"
         )}
       >

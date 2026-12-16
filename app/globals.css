@@ -2,34 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Three sample themes. Each: 2 primaries (p1, p2) + 1 odd accent. Channels are "r g b". */
-:root,
-[data-theme="a"] {
-  /* A · Obsidian Garden — warm black, deep emerald + bone, vermilion odd-one-out */
+/* Obsidian Garden: warm black, deep emerald + bone as primaries, vermilion as the odd one out. */
+:root {
   color-scheme: dark;
   --bg: 14 13 11; --bg2: 24 22 19; --surface: 29 27 23;
   --ink: 238 231 214; --p1: 38 128 96; --p2: 216 200 160; --odd: 255 91 54;
   --onp1: 244 240 228; --shadow: 0 0 0;
-  --glow1: #1f7a5a; --glow2: #d8c8a0; --glow3: #ff5b36;
   --font-display: var(--f-bodoni); --font-body: var(--f-jakarta);
-}
-[data-theme="b"] {
-  /* B · Midnight Cobalt — ink navy, cobalt + dusty rose, acid lime odd-one-out */
-  color-scheme: dark;
-  --bg: 9 12 26; --bg2: 16 21 42; --surface: 20 26 52;
-  --ink: 232 235 250; --p1: 84 112 255; --p2: 224 140 170; --odd: 200 255 62;
-  --onp1: 248 249 255; --shadow: 0 0 20;
-  --glow1: #5470ff; --glow2: #e08caa; --glow3: #c8ff3e;
-  --font-display: var(--f-fraunces); --font-body: var(--f-quicksand);
-}
-[data-theme="c"] {
-  /* C · Paper & Pine — warm paper, pine + clay, electric ultramarine odd-one-out */
-  color-scheme: light;
-  --bg: 245 240 230; --bg2: 236 229 214; --surface: 252 249 242;
-  --ink: 28 36 31; --p1: 30 77 59; --p2: 200 116 90; --odd: 43 75 255;
-  --onp1: 248 244 234; --shadow: 40 50 40;
-  --glow1: #1e4d3b; --glow2: #c8745a; --glow3: #2b4bff;
-  --font-display: var(--f-instrument); --font-body: var(--f-jakarta);
 }
 
 html { background: rgb(var(--bg)); }

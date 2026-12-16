@@ -42,7 +42,7 @@ export function GroupSidebar({
                 <h3 className="font-semibold text-ink">{chat.title}</h3>
                 <p className="mt-1 text-sm text-ink/70">{chat.description}</p>
               </div>
-              <span className="rounded-full bg-p2 px-2.5 py-1 text-xs font-semibold text-onp1">
+              <span className="rounded-full bg-p2 px-2.5 py-1 text-xs font-semibold text-bg">
                 {chat.unreadCount} unread
               </span>
             </div>

@@ -6,28 +6,16 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, LayoutDashboard } from "lucide-react";
 import Aurora from "@/components/reactbits/Aurora";
-import Threads from "@/components/reactbits/Threads";
 import SplitText from "@/components/reactbits/SplitText";
 import ShinyText from "@/components/reactbits/ShinyText";
 import CountUp from "@/components/reactbits/CountUp";
 import AnimatedContent from "@/components/reactbits/AnimatedContent";
 import { Logo } from "./logo";
-import { useTheme } from "./use-theme";
 
 gsap.registerPlugin(ScrollTrigger);
 
-function Backdrop({ theme }: { theme: string }) {
-  if (theme === "a")
-    return <Aurora key="a" colorStops={["#1f7a5a", "#d8c8a0", "#ff5b36"]} amplitude={0.8} blend={0.7} speed={0.5} opacity={0.5} />;
-  if (theme === "b")
-    return <Threads key="b" color="#5470ff" accentColor="#e08caa" amplitude={1.1} distance={0.1} enableMouseInteraction opacity={0.9} />;
-  return (
-    <div key="c" className="absolute inset-0 overflow-hidden">
-      <div className="absolute -left-24 top-10 size-[34rem] animate-floaty rounded-full bg-p1/25 blur-3xl" />
-      <div className="absolute right-0 top-40 size-[28rem] animate-floaty rounded-full bg-p2/30 blur-3xl [animation-delay:-3s]" />
-      <div className="absolute bottom-0 left-1/2 size-72 rounded-full bg-odd/20 blur-3xl" />
-    </div>
-  );
+function Backdrop() {
+  return <Aurora colorStops={["#1f7a5a", "#d8c8a0", "#ff5b36"]} amplitude={0.8} blend={0.7} speed={0.5} opacity={0.5} />;
 }
 
 const STATS = [
@@ -37,7 +25,6 @@ const STATS = [
 ];
 
 export function Hero({ excluded }: { excluded: number }) {
-  const theme = useTheme();
   const wrap = useRef<HTMLElement>(null);
 
   // Scroll effect: the hero copy drifts and fades as you scroll into the app.
@@ -51,7 +38,7 @@ export function Hero({ excluded }: { excluded: number }) {
 
   return (
     <section ref={wrap} className="relative isolate flex min-h-[100svh] flex-col overflow-hidden">
-      <div data-hero-bg className="absolute inset-0 -z-10"><Backdrop theme={theme} /></div>
+      <div data-hero-bg className="absolute inset-0 -z-10"><Backdrop /></div>
       <div className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-bg to-transparent" />
 
       <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6">

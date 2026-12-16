@@ -10,12 +10,6 @@ import { Logo } from "./logo";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const THEMES = [
-  { id: "a", name: "Obsidian Garden", sw: ["#268060", "#d8c8a0", "#ff5b36"] },
-  { id: "b", name: "Midnight Cobalt", sw: ["#5470ff", "#e08caa", "#c8ff3e"] },
-  { id: "c", name: "Paper & Pine", sw: ["#1e4d3b", "#c8745a", "#2b4bff"] }
-];
-
 function Splash({ onDone }: { onDone: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -48,40 +42,14 @@ function Splash({ onDone }: { onDone: () => void }) {
   );
 }
 
-function ThemePicker({ theme, setTheme }: { theme: string; setTheme: (t: string) => void }) {
-  return (
-    <div className="fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 items-center gap-1 rounded-full border border-line bg-surface/80 p-1.5 shadow-soft backdrop-blur-xl">
-      {THEMES.map((t) => (
-        <button key={t.id} onClick={() => setTheme(t.id)} aria-pressed={theme === t.id}
-          className={`group flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-300 ${theme === t.id ? "bg-ink text-bg" : "text-ink/70 hover:bg-ink/10"}`}>
-          <span className="flex -space-x-1">
-            {t.sw.map((c) => <span key={c} className="size-3 rounded-full ring-1 ring-bg" style={{ background: c }} />)}
-          </span>
-          <span className="hidden sm:inline">{t.name}</span>
-        </button>
-      ))}
-    </div>
-  );
-}
-
 export function AppChrome({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState("a");
   const [splash, setSplash] = useState(true);
   const bar = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setThemeState(document.documentElement.dataset.theme || "a");
     if (sessionStorage.getItem("cu-splash") && !new URLSearchParams(location.search).has("splash")) setSplash(false);
     else sessionStorage.setItem("cu-splash", "1");
   }, []);
-
-  const setTheme = (t: string) => {
-    document.documentElement.dataset.theme = t;
-    localStorage.setItem("cu-theme", t);
-    document.querySelector<HTMLLinkElement>("link[rel~='icon']")?.setAttribute("href", `/favicons/${t}.svg`);
-    setThemeState(t);
-  };
-  useEffect(() => { document.querySelector<HTMLLinkElement>("link[rel~='icon']")?.setAttribute("href", `/favicons/${theme}.svg`); }, [theme]);
 
   // Smooth scrolling wired into ScrollTrigger + a scroll progress bar.
   useEffect(() => {
@@ -103,7 +71,6 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
       {splash && <Splash onDone={() => setSplash(false)} />}
       <Noise opacity={0.05} fixed zIndex={40} />
       {children}
-      <ThemePicker theme={theme} setTheme={setTheme} />
     </ClickSpark>
   );
 }

@@ -12,6 +12,8 @@ An AI summarizer for the group chats that bury you: it reads only what you ask i
 ![Prisma](https://img.shields.io/badge/Prisma-6-2d3748?logo=prisma)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
+[**Live preview**](https://catchup-chi-five.vercel.app) · [**Watch the splash screen**](https://catchup-chi-five.vercel.app/?splash=1) · [Dashboard](https://catchup-chi-five.vercel.app/dashboard)
+
 ![CatchUp hero](docs/screenshots/hero.jpg)
 
 </div>
